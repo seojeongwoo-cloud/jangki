@@ -32,10 +32,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 input,select,textarea{-webkit-user-select:text;user-select:text;font:inherit;color:inherit}
 button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;margin:0}
 .app{max-width:560px;margin:0 auto;padding:calc(10px + var(--safe-t)) 16px calc(32px + var(--safe-b))}
-.top{display:flex;align-items:center;gap:12px;padding:8px 2px 8px}
+.top{display:flex;align-items:center;gap:8px;padding:8px 2px 8px}
 .tt{flex:1;min-width:0}
-.eyebrow{font-size:12px;color:var(--muted);font-weight:600}
-h1{margin:3px 0 0;font-size:23px;line-height:1.25;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eyebrow{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);font-weight:700;white-space:nowrap;overflow:hidden}
+.eyebrow span{overflow:hidden;text-overflow:ellipsis}
+.netdot{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:var(--dim)}
+.netdot.live{background:var(--green);box-shadow:0 0 0 3px rgba(79,227,168,.18)}
+.netdot.connecting{background:var(--gold)}
+.netdot.offline{background:var(--red)}
+h1{margin:3px 0 0;font-size:22px;line-height:1.25;font-weight:900;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .icon-btn{width:44px;height:44px;flex:none;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
 .icon-btn svg{width:22px;height:22px}
 .tabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:6px;padding:8px 0 12px;
@@ -45,6 +50,8 @@ h1{margin:3px 0 0;font-size:23px;line-height:1.25;font-weight:900;letter-spacing
 .tab .nm{display:block;font-weight:800;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab .st{display:block;font-size:11px;font-weight:600;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tab.done .st{color:var(--green)}
+.tab.live:not(.on){border-color:rgba(255,79,154,.7);box-shadow:0 0 0 1px rgba(255,79,154,.35) inset}
+.tab.live:not(.on) .st{color:var(--pink)}
 .tab.on{background:linear-gradient(135deg,var(--pink),var(--violet));border-color:transparent;box-shadow:0 8px 22px rgba(255,79,154,.32)}
 .tab.on .st{color:rgba(255,255,255,.92)}
 .tab.res.on{background:linear-gradient(135deg,#ffb04a,var(--pink))}
@@ -52,17 +59,27 @@ main{display:flex;flex-direction:column;gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .card.hint{font-size:13.5px;color:var(--muted);line-height:1.5;padding:12px 14px}
 .card.hint b{color:var(--text)}
+.card.warn{border-color:rgba(255,107,122,.4);background:rgba(255,107,122,.1);color:#ffc2c9;font-size:13.5px;font-weight:700;line-height:1.5;word-break:keep-all}
 .hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
 .hero-name{font-size:20px;font-weight:900;letter-spacing:-.01em}
 .hero-name span{font-size:14px;color:var(--muted);font-weight:700;margin-left:6px}
 .hero-act{font-size:14px;color:var(--cyan);font-weight:700;margin-top:3px;word-break:keep-all}
-.pill{flex:none;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--card2);color:var(--muted)}
+.pill{flex:none;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;background:var(--card2);color:var(--muted);white-space:nowrap}
 .pill.ok{background:rgba(79,227,168,.15);color:var(--green)}
+.pill.live{background:rgba(255,79,154,.18);color:var(--pink)}
 .big{margin-top:12px;font-size:60px;font-weight:900;line-height:1;letter-spacing:-.03em;color:var(--gold);font-variant-numeric:tabular-nums}
 .big small{font-size:18px;color:var(--muted);font-weight:700;margin-left:6px;letter-spacing:0}
-.formula{margin-top:10px;display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+.formula{margin-top:10px;display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums;word-break:keep-all}
 .formula b{color:var(--text)}
 .chip{margin-top:12px;display:inline-block;padding:7px 11px;border-radius:12px;background:rgba(255,107,122,.12);color:#ffb3bc;font-size:12.5px;font-weight:700;line-height:1.4;word-break:keep-all}
+.ctrl{display:flex;flex-direction:column;gap:10px}
+.ctrl-msg{font-size:14px;font-weight:700;color:var(--muted);line-height:1.55;word-break:keep-all}
+.ctrl-msg b{color:var(--text)}
+.ctrl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ctrl-sub{font-size:12px;color:var(--dim);font-weight:700;text-align:center}
+.btn2{padding:14px 10px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:800;font-size:15px;text-align:center}
+.btn2.warn{color:#ffb3bc;border-color:rgba(255,107,122,.35)}
+.inline-link{font-size:12px;font-weight:800;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .judge{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:108px;padding:14px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .1s,border-color .2s}
 .judge:active{transform:scale(.97)}
@@ -71,6 +88,11 @@ main{display:flex;flex-direction:column;gap:12px}
 .judge .who small{display:block;font-weight:600;font-size:12px;color:var(--muted);margin-top:2px}
 .judge .val{font-size:40px;font-weight:900;line-height:1;margin-top:10px;font-variant-numeric:tabular-nums}
 .judge .val.empty{font-size:13.5px;font-weight:700;color:var(--dim);padding:8px 0 4px}
+.judge .src{margin-top:6px;font-size:11px;font-weight:800;color:var(--dim)}
+.judge .src.p{color:var(--green)}
+.judge .src.h{color:#c9a7ff}
+.judge .src.wait{color:var(--gold)}
+.judge .src.dup{color:var(--red)}
 .judge.filled{border-color:rgba(255,210,90,.32);background:linear-gradient(160deg,rgba(255,210,90,.09),rgba(255,255,255,.04))}
 .judge.drop{background:var(--card);border-style:dashed;border-color:rgba(255,255,255,.2)}
 .judge.drop .val{color:var(--dim);text-decoration:line-through;text-decoration-thickness:3px}
@@ -115,13 +137,32 @@ td.d.lo i{color:var(--cyan)}
 tr.tot td{font-weight:900;color:var(--gold);border-bottom:0;font-size:17px}
 tr.tot td:first-child{color:var(--text);font-size:13px;text-align:left}
 .empty-state{padding:26px 10px;text-align:center;color:var(--muted);font-weight:700}
+.me-card{padding:12px 14px}
+.me-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.me-label{font-size:11px;color:var(--muted);font-weight:700}
+.me-name{font-size:18px;font-weight:900;margin-top:2px}
+.me-name small{font-size:13px;color:var(--muted);font-weight:700;margin-left:4px}
+.mini{flex:none;padding:8px 12px;border-radius:10px;background:var(--card2);border:1px solid var(--line);font-size:13px;font-weight:800;color:var(--muted)}
+.vote .keys{margin-top:14px}
+.vote .key{height:78px;font-size:32px}
+.vote-guide{margin-top:10px;font-size:14px;color:var(--muted);font-weight:700;word-break:keep-all}
+.vote-status{margin-top:14px;text-align:center;font-size:16px;font-weight:900;color:var(--dim)}
+.vote-status.ok{color:var(--green)}
+.vote-status.wait{color:var(--gold)}
+.vote-msg{margin-top:14px;padding:22px 10px;text-align:center;font-size:17px;font-weight:800;line-height:1.6;color:var(--muted);word-break:keep-all}
+.vote-msg b{color:var(--gold);font-size:24px}
+.who-grid{display:grid;grid-template-columns:1fr;gap:10px}
+.who-btn{display:flex;align-items:baseline;gap:8px;padding:18px;border-radius:18px;background:var(--card);border:1px solid var(--line);text-align:left;transition:transform .1s}
+.who-btn b{font-size:20px;font-weight:900}
+.who-btn span{font-size:13px;color:var(--muted);font-weight:700}
+.who-btn:active{transform:scale(.98)}
 .backdrop{position:fixed;inset:0;z-index:20;background:rgba(6,5,20,.62);opacity:0;pointer-events:none;transition:opacity .2s}
 .backdrop.show{opacity:1;pointer-events:auto}
 .sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:560px;margin:0 auto;padding:10px 16px calc(18px + var(--safe-b));background:#1e1949;border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;box-shadow:0 -24px 50px rgba(0,0,0,.45);transform:translateY(110%);transition:transform .26s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .sheet.show{transform:none;visibility:visible}
 .grab{width:44px;height:5px;border-radius:3px;background:rgba(255,255,255,.2);margin:0 auto 10px}
 .kp-head{text-align:center;padding:2px 0 12px}
-.kp-team{font-size:13px;color:var(--muted);font-weight:700}
+.kp-team{font-size:13px;color:var(--muted);font-weight:700;line-height:1.5;word-break:keep-all}
 .kp-name{font-size:28px;font-weight:900;margin-top:4px;letter-spacing:-.01em}
 .kp-name small{font-size:16px;color:var(--muted);font-weight:700;margin-left:6px}
 .kp-name.swap{animation:swap .28s ease}
@@ -137,6 +178,12 @@ tr.tot td:first-child{color:var(--text);font-size:13px;text-align:left}
 .kp-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
 .kp-actions button{padding:14px 6px;border-radius:14px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:800;color:var(--muted)}
 #copyText{height:210px;resize:none;font-size:14px;line-height:1.5}
+.share-body{display:flex;flex-direction:column;gap:12px;max-height:78vh;overflow-y:auto}
+.qrbox{background:#fff;border-radius:18px;padding:10px;width:min(72vw,290px);margin:0 auto}
+.qrbox img{width:100%;height:auto;display:block;image-rendering:pixelated}
+.pres{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pres span{padding:6px 10px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:12.5px;font-weight:700;color:var(--dim)}
+.pres span.on{color:var(--green);border-color:rgba(79,227,168,.35);background:rgba(79,227,168,.08)}
 .modal{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(102%);transition:transform .26s cubic-bezier(.2,.8,.2,1);visibility:hidden}
 .modal.show{transform:none;visibility:visible}
 .modal-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;padding:calc(12px + var(--safe-t)) 14px 12px;background:rgba(18,15,46,.97);border-bottom:1px solid var(--line)}
@@ -208,6 +255,9 @@ select.inp option{color:#111}
       <div class="eyebrow" id="eyebrow"></div>
       <h1 id="appTitle">장기자랑 심사</h1>
     </div>
+    <button class="icon-btn" id="btnShare" aria-label="심사위원 초대" style="display:none">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>
+    </button>
     <button class="icon-btn" id="btnSettings" aria-label="설정">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
     </button>
@@ -237,6 +287,16 @@ select.inp option{color:#111}
   <textarea class="inp" id="copyText" readonly></textarea>
   <div class="kp-actions" style="grid-template-columns:1fr"><button id="copyClose">닫기</button></div>
 </section>
+<section class="sheet" id="shareSheet" aria-label="심사위원 초대">
+  <div class="grab"></div>
+  <div class="share-body">
+    <div class="kp-head" style="padding-bottom:0"><div class="kp-name" style="font-size:21px">심사위원 초대</div><div class="kp-team">심사위원이 이 QR을 폰 카메라로 찍거나, 단톡방에 링크를 올려 주세요.<br>처음 열 때 본인 이름만 고르면 돼요.</div></div>
+    <div class="qrbox" id="shareQr"></div>
+    <button class="cta alt" id="shareCopy">심사위원 링크 복사</button>
+    <div id="sharePresence"></div>
+    <div class="kp-actions" style="grid-template-columns:1fr;margin-top:0"><button id="shareClose">닫기</button></div>
+  </div>
+</section>
 
 <section class="modal" id="settings" aria-label="설정">
   <div class="modal-head">
@@ -257,17 +317,23 @@ select.inp option{color:#111}
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
 
+<script src="qr.js"></script>
 <script>
 (() => {
 'use strict';
-const KEY = 'jangki-score-v1';
 const MIN = 1, MAX = 10;
+const NTFY = 'https://ntfy.sh';
 const $ = (s, el) => (el || document).querySelector(s);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const clone = o => JSON.parse(JSON.stringify(o));
 const fmt = n => String(Math.round(n * 100) / 100);
-const uid = p => p + Math.random().toString(36).slice(2, 8);
+const uid = p => p + Date.now().toString(36).slice(-5) + Math.random().toString(36).slice(2, 7);
 const isNum = v => typeof v === 'number' && isFinite(v);
+const nowSec = () => Math.floor(Date.now() / 1000);
+const hue = v => Math.round(230 + (v - MIN) / (MAX - MIN) * 110);
+const vibrate = p => { try { if (navigator.vibrate) navigator.vibrate(p); } catch (e) {} };
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
 
 const DEFAULT_CONFIG = {
   title: '장기자랑 심사',
@@ -287,7 +353,7 @@ const DEFAULT_CONFIG = {
   ]
 };
 
-/* ---------- 링크(#d=)에 담긴 설정 ---------- */
+/* ---------- 링크에 담긴 설정 ---------- */
 function b64e(str) {
   const bytes = new TextEncoder().encode(str);
   let bin = '';
@@ -320,13 +386,31 @@ function unpack(s) {
     };
   } catch (e) { return null; }
 }
+function parseHash() {
+  const o = {};
+  (location.hash || '').replace(/^#/, '').split('&').forEach(kv => { const i = kv.indexOf('='); if (i > 0) o[kv.slice(0, i)] = kv.slice(i + 1); });
+  return o;
+}
 
-/* ---------- 저장 ---------- */
+/* ---------- 모드: local(폰 1대) / host(진행자) / judge(심사위원) ---------- */
+const HP = parseHash();
+const ROOM = /^[A-Za-z0-9_-]{8,64}$/.test(HP.r || '') ? HP.r : '';
+const ROLE = !ROOM ? 'local' : (HP.m === 'h' ? 'host' : 'judge');
+const FORCED_ME = /^[A-Za-z0-9_-]{1,20}$/.test(HP.me || '') ? HP.me : '';
+const KEY = ROOM ? `jangki-v2:${ROOM}:${ROLE}${FORCED_ME ? ':' + FORCED_ME : ''}` : 'jangki-v2:local';
+const ME_KEY = `jangki-v2:${ROOM}:me`;
+let DEV = lsGet('jangki-dev');
+if (!DEV) { DEV = uid('d'); lsSet('jangki-dev', DEV); }
+
+/* ---------- 상태 ---------- */
+function freshD() { return { scores: {}, src: {}, lock: {}, opened: {}, cur: null, seen: {}, devs: {} }; }
 function load() {
   try {
-    const s = JSON.parse(localStorage.getItem(KEY) || 'null');
+    const s = JSON.parse(lsGet(KEY) || 'null');
     if (s && s.config && Array.isArray(s.config.teams) && Array.isArray(s.config.judges)) {
-      s.scores = s.scores || {};
+      s.D = Object.assign(freshD(), s.D || {});
+      s.log = Array.isArray(s.log) ? s.log : [];
+      s.outbox = Array.isArray(s.outbox) ? s.outbox : [];
       s.seen = Array.isArray(s.seen) ? s.seen : [];
       s.base = s.base || clone(s.config);
       return s;
@@ -334,31 +418,223 @@ function load() {
   } catch (e) {}
   return null;
 }
-let S = load() || { config: clone(DEFAULT_CONFIG), base: clone(DEFAULT_CONFIG), scores: {}, tab: null, seen: [] };
-function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+let S = load();
+if (!S) {
+  S = { config: clone(DEFAULT_CONFIG), base: clone(DEFAULT_CONFIG), D: freshD(), log: [], outbox: [], tab: null, jtab: null, seen: [], hiAt: 0 };
+  if (ROLE === 'local') {
+    try {
+      const old = JSON.parse(lsGet('jangki-score-v1') || 'null');
+      if (old && old.config) { S.config = old.config; S.base = old.base || clone(old.config); S.D.scores = old.scores || {}; S.seen = old.seen || []; }
+    } catch (e) {}
+  }
+}
+function save() { lsSet(KEY, JSON.stringify(S)); }
 function applyHash() {
-  const m = /[#&]d=([A-Za-z0-9_-]+)/.exec(location.hash || '');
-  if (!m || S.seen.indexOf(m[1]) !== -1) return false;
-  const c = unpack(m[1]);
+  const d = /^[A-Za-z0-9_-]+$/.test(HP.d || '') ? HP.d : '';
+  if (!d || S.seen.indexOf(d) !== -1) return false;
+  const c = unpack(d);
   if (!c) return false;
   S.config = c;
   S.base = clone(c);
-  S.seen.push(m[1]);
+  S.seen.push(d);
   if (S.seen.length > 30) S.seen = S.seen.slice(-30);
   save();
   return true;
 }
 applyHash();
 
-/* ---------- 계산 ---------- */
 const cfg = () => S.config;
 const teamById = id => cfg().teams.find(t => t.id === id);
-function scoreOf(tid, jid) { const t = S.scores[tid]; const v = t ? t[jid] : null; return isNum(v) ? v : null; }
-function setScore(tid, jid, v) {
-  if (!S.scores[tid]) S.scores[tid] = {};
-  if (v == null) delete S.scores[tid][jid]; else S.scores[tid][jid] = v;
-  save();
+const judgeById = id => cfg().judges.find(j => j.id === id);
+let ME = null;
+if (ROLE === 'judge') {
+  ME = FORCED_ME || lsGet(ME_KEY);
+  if (ME && !judgeById(ME)) ME = null;
 }
+function setMe(jid) { ME = jid; if (!FORCED_ME) lsSet(ME_KEY, jid || null); }
+
+/* ---------- 점수 메시지 처리 ---------- */
+function applyMsg(st, b, time) {
+  if (!b || typeof b !== 'object') return;
+  const t = typeof b.t === 'string' ? b.t : null;
+  const j = typeof b.j === 'string' ? b.j : null;
+  const when = time || nowSec();
+  switch (b.k) {
+    case 'v':
+      if (!t || !j) return;
+      if (!b.h && (st.lock[t] || !st.opened[t])) return;
+      st.scores[t] = st.scores[t] || {};
+      st.src[t] = st.src[t] || {};
+      if (b.s === null) { delete st.scores[t][j]; delete st.src[t][j]; }
+      else if (isNum(b.s) && b.s >= MIN && b.s <= MAX) { st.scores[t][j] = b.s; st.src[t][j] = b.h ? 'h' : 'p'; }
+      if (!b.h) { st.seen[j] = when; if (b.d) { st.devs[j] = st.devs[j] || {}; st.devs[j][b.d] = when; } }
+      return;
+    case 'clr': if (t) { delete st.scores[t]; delete st.src[t]; } return;
+    case 'cur': st.cur = t; if (t) { st.opened[t] = true; if (b.open) st.lock[t] = false; } return;
+    case 'lock': if (t) st.lock[t] = !!b.on; return;
+    case 'reset': { const seen = st.seen, devs = st.devs; Object.assign(st, freshD()); st.seen = seen; st.devs = devs; return; }
+    case 'hi': if (j) { st.seen[j] = when; if (b.d) { st.devs[j] = st.devs[j] || {}; st.devs[j][b.d] = when; } } return;
+    case 'bye': if (j && b.d && st.devs[j]) { delete st.devs[j][b.d]; if (!Object.keys(st.devs[j]).length) { delete st.devs[j]; delete st.seen[j]; } } return;
+  }
+}
+function recompute() {
+  if (!ROOM) return;
+  const st = freshD();
+  S.log.forEach(m => applyMsg(st, m.b, m.time));
+  const now = nowSec();
+  S.outbox.forEach(o => applyMsg(st, o, now));
+  S.D = st;
+}
+function bodyOf(m) {
+  try { const b = JSON.parse(m.message); return b && typeof b === 'object' && typeof b.k === 'string' ? b : null; } catch (e) { return null; }
+}
+function ingest(m) {
+  if (!m || m.event !== 'message' || !m.id) return null;
+  if (S.log.some(x => x.id === m.id)) return null;
+  const b = bodyOf(m);
+  if (!b) return null;
+  S.log.push({ id: m.id, time: m.time, b });
+  if (S.log.length > 800) S.log = S.log.slice(-800);
+  if (b.c) S.outbox = S.outbox.filter(o => o.c !== b.c);
+  return b;
+}
+function mergePoll(msgs) {
+  const base = [];
+  msgs.forEach(m => { if (m && m.event === 'message' && m.id) { const b = bodyOf(m); if (b) base.push({ id: m.id, time: m.time, b }); } });
+  if (!base.length) return false;
+  const ids = new Set(base.map(m => m.id));
+  const firstT = base[0].time;
+  const older = [], newer = [];
+  S.log.forEach(m => { if (!ids.has(m.id)) (m.time < firstT ? older : newer).push(m); });
+  const merged = older.concat(base, newer).slice(-800);
+  const changed = merged.length !== S.log.length || merged.some((m, i) => !S.log[i] || S.log[i].id !== m.id);
+  S.log = merged;
+  const cs = new Set(merged.map(m => m.b.c).filter(Boolean));
+  const n0 = S.outbox.length;
+  S.outbox = S.outbox.filter(o => !cs.has(o.c));
+  return changed || n0 !== S.outbox.length;
+}
+
+/* ---------- 실시간 연결 (ntfy.sh 중계) ---------- */
+const NET = { state: ROOM ? 'connecting' : 'off', es: null, retryT: 0, flushT: 0, flushing: false, polling: false, lastPoll: 0, lastAct: 0, backoff: 2000 };
+function setNet(s) { if (NET.state !== s) { NET.state = s; scheduleRender(); } }
+async function syncAll() {
+  if (!ROOM || NET.polling) return;
+  NET.polling = true;
+  clearTimeout(NET.retryT);
+  if (NET.state !== 'live') setNet('connecting');
+  try {
+    const res = await fetch(`${NTFY}/${ROOM}/json?poll=1&since=all`, { cache: 'no-store' });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const txt = await res.text();
+    NET.lastPoll = Date.now();
+    const msgs = [];
+    txt.split('\n').forEach(l => { l = l.trim(); if (l) { try { msgs.push(JSON.parse(l)); } catch (e) {} } });
+    const prevCur = S.D.cur;
+    if (mergePoll(msgs)) {
+      recompute();
+      if (ROLE === 'judge' && S.D.cur && S.D.cur !== prevCur) S.jtab = S.D.cur;
+      save();
+      scheduleRender();
+    }
+    NET.polling = false;
+    openStream();
+    flushOutbox();
+  } catch (e) {
+    NET.polling = false;
+    NET.lastPoll = Date.now();
+    setNet('offline');
+    NET.retryT = setTimeout(syncAll, 5000);
+  }
+}
+function openStream() {
+  try { if (NET.es) NET.es.close(); } catch (e) {}
+  NET.es = null;
+  const lastT = S.log.length ? S.log[S.log.length - 1].time : 0;
+  let es;
+  try { es = new EventSource(`${NTFY}/${ROOM}/sse?since=${lastT ? lastT : 'all'}`); }
+  catch (e) { setNet('offline'); NET.retryT = setTimeout(syncAll, 5000); return; }
+  NET.es = es;
+  NET.lastAct = Date.now();
+  es.addEventListener('open', () => { NET.lastAct = Date.now(); setNet('live'); });
+  es.addEventListener('keepalive', () => { NET.lastAct = Date.now(); });
+  es.onmessage = ev => {
+    NET.lastAct = Date.now();
+    let m;
+    try { m = JSON.parse(ev.data); } catch (e) { return; }
+    const prevDone = ROLE === 'host' ? doneMap() : null;
+    const prevCur = S.D.cur;
+    const b = ingest(m);
+    if (!b) return;
+    recompute();
+    save();
+    afterIncoming(b, prevDone, prevCur);
+    scheduleRender();
+  };
+  es.onerror = () => {
+    if (NET.es !== es) return;
+    if (es.readyState === 2) {
+      NET.es = null;
+      setNet('offline');
+      clearTimeout(NET.retryT);
+      NET.retryT = setTimeout(syncAll, 4000);
+    } else setNet('connecting');
+  };
+}
+async function flushOutbox() {
+  if (!ROOM || NET.flushing) return;
+  const pending = S.outbox.filter(o => !o.sent);
+  if (!pending.length) return;
+  NET.flushing = true;
+  clearTimeout(NET.flushT);
+  let failed = false;
+  for (const o of pending) {
+    if (S.outbox.indexOf(o) === -1) continue;
+    try {
+      const payload = Object.assign({}, o);
+      delete payload.sent;
+      const res = await fetch(`${NTFY}/${ROOM}`, { method: 'POST', body: JSON.stringify(payload) });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      o.sent = Date.now();
+      save();
+      scheduleRender();
+    } catch (e) { failed = true; break; }
+  }
+  NET.flushing = false;
+  if (failed) {
+    NET.flushT = setTimeout(flushOutbox, NET.backoff);
+    NET.backoff = Math.min(NET.backoff * 2, 15000);
+    scheduleRender();
+  } else {
+    NET.backoff = 2000;
+    if (S.outbox.some(o => !o.sent)) NET.flushT = setTimeout(flushOutbox, 30);
+  }
+}
+function send(b) {
+  b.c = uid('c');
+  if (!ROOM) { applyMsg(S.D, b, nowSec()); save(); scheduleRender(); return; }
+  if (!b.h) b.d = DEV;
+  S.outbox.push(b);
+  recompute();
+  save();
+  scheduleRender();
+  flushOutbox();
+}
+function watchdog() {
+  if (!ROOM || document.visibilityState !== 'visible') return;
+  const now = Date.now();
+  const before = S.outbox.length;
+  S.outbox = S.outbox.filter(o => !(o.sent && now - o.sent > 300000));
+  if (S.outbox.length !== before) { recompute(); save(); scheduleRender(); }
+  const unconfirmed = S.outbox.some(o => o.sent && now - o.sent > 8000);
+  const quiet = NET.state === 'live' && now - NET.lastAct > 100000;
+  if ((unconfirmed || quiet) && now - NET.lastPoll > 15000 && !NET.polling) syncAll();
+}
+
+/* ---------- 계산 ---------- */
+function scoreOf(tid, jid) { const t = S.D.scores[tid]; const v = t ? t[jid] : null; return isNum(v) ? v : null; }
+function srcOf(tid, jid) { const t = S.D.src[tid]; return t ? (t[jid] || null) : null; }
+function isPending(tid, jid) { return S.outbox.some(o => o.k === 'v' && o.t === tid && o.j === jid && !o.sent); }
 function calc(tid) {
   const all = cfg().judges.filter(j => j.on !== false);
   const el = all.filter(j => j.team !== tid);
@@ -398,13 +674,59 @@ function ranking() {
   list.byAvg = byAvg;
   return list;
 }
+function doneMap() { const o = {}; cfg().teams.forEach(t => { o[t.id] = calc(t.id).complete; }); return o; }
+function afterIncoming(b, prevDone, prevCur) {
+  if (ROLE === 'host' && b.k === 'v' && !b.h && prevDone) {
+    const t = teamById(b.t);
+    if (t) {
+      const r = calc(b.t);
+      if (r.complete && !prevDone[b.t]) { toast(`${t.name} ${r.el.length}명 모두 제출! ${fmt(r.total)}점 / ${r.maxTotal}점`); vibrate([40, 60, 40]); }
+    }
+  }
+  if (ROLE === 'judge' && ME) {
+    const me = judgeById(ME);
+    if (b.k === 'cur' && b.t && b.t !== prevCur) {
+      S.jtab = b.t;
+      save();
+      const t = teamById(b.t);
+      if (t && me) {
+        toast(me.team === b.t ? `${t.name} 공연은 본인 팀이라 심사하지 않아요` : `${t.name} 심사 시작! 점수를 눌러 주세요`);
+        vibrate([60, 40, 60]);
+      }
+    } else if (b.k === 'reset') {
+      toast('진행자가 점수를 초기화했어요');
+    } else if (b.k === 'lock' && b.on && b.t === judgeTab()) {
+      const t = teamById(b.t);
+      if (t) toast(`${t.name} 심사가 마감됐어요`);
+    }
+  }
+}
 
 /* ---------- 화면 ---------- */
+let rq = 0, rqT = 0, lastSig = '';
+function scheduleRender() {
+  if (rq || rqT) return;
+  const run = () => { cancelAnimationFrame(rq); clearTimeout(rqT); rq = 0; rqT = 0; render(); };
+  rq = requestAnimationFrame(run);
+  rqT = setTimeout(run, 150);
+}
+function viewSig() {
+  if (ROLE === 'judge') {
+    return JSON.stringify([ME, judgeTab(), S.D.cur, S.D.lock, S.D.opened, cfg().teams.map(t => [scoreOf(t.id, ME), isPending(t.id, ME)]), NET.state === 'offline', cfg().title]);
+  }
+  return JSON.stringify([S.tab, S.D, S.outbox.map(o => [o.c, !!o.sent]), NET.state === 'offline', cfg()]);
+}
 function curTab() {
   const ids = cfg().teams.map(t => t.id);
   return (S.tab === 'res' || ids.indexOf(S.tab) !== -1) ? S.tab : (ids[0] || 'res');
 }
-function go(tab) { S.tab = tab; save(); render(); window.scrollTo(0, 0); }
+function judgeTab() {
+  const ids = cfg().teams.map(t => t.id);
+  if (S.jtab && ids.indexOf(S.jtab) !== -1) return S.jtab;
+  if (S.D.cur && ids.indexOf(S.D.cur) !== -1) return S.D.cur;
+  return ids[0];
+}
+function go(tab) { S.tab = tab; save(); render(true); window.scrollTo(0, 0); }
 function ruleText() {
   const ex = new Set(cfg().teams.map(t => calc(t.id).expected * MAX));
   return `${MIN}~${MAX}점 · 최고·최저점 제외 · ${ex.size === 1 ? [...ex][0] + '점 만점' : '팀별 만점 다름'}`;
@@ -414,33 +736,79 @@ function judgeSub(j) {
   const t = j.team ? teamById(j.team) : null;
   return esc(j.title || '심사위원') + (t ? ' · ' + esc(t.name) : '');
 }
-function render() {
+function renderHeader() {
   const c = cfg();
-  document.title = c.title;
+  document.title = c.title + (ROLE === 'judge' ? ' · 심사위원' : (ROLE === 'host' ? ' · 진행자' : ''));
   $('#appTitle').textContent = c.title;
-  $('#eyebrow').textContent = ruleText();
+  const eb = $('#eyebrow');
+  if (ROLE === 'local') {
+    eb.innerHTML = `<span>${esc(ruleText())}</span>`;
+  } else {
+    const label = { live: '실시간 연결됨', connecting: '연결 중...', offline: '연결 끊김, 다시 연결 중' }[NET.state] || '';
+    const pend = S.outbox.filter(o => !o.sent).length;
+    eb.innerHTML = `<span class="netdot ${NET.state}"></span><span>${ROLE === 'host' ? '진행자' : '심사위원'} · ${label}${pend ? ` · 보내는 중 ${pend}` : ''}</span>`;
+  }
+  $('#btnSettings').style.display = ROLE === 'judge' ? 'none' : '';
+  $('#btnShare').style.display = ROLE === 'host' ? '' : 'none';
+}
+const PTR = { down: false, at: 0, t: 0, deferred: false };
+function render(force) {
+  renderHeader();
+  if (!force && PTR.down && Date.now() - PTR.at < 1500) { PTR.deferred = true; return; }
+  const sig = viewSig();
+  if (!force && sig === lastSig) return;
+  lastSig = sig;
+  if (ROLE === 'judge') { renderJudgeApp(); return; }
   renderTabs();
   const tab = curTab();
   if (tab === 'res') renderResults(); else renderTeam(tab);
+  if ($('#keypad').classList.contains('show')) renderKeypad(false);
 }
 function renderTabs() {
   const tab = curTab();
   const teams = cfg().teams;
   const el = $('#tabs');
+  el.style.display = '';
   el.style.setProperty('--n', teams.length + 1);
   el.innerHTML = teams.map(t => {
     const r = calc(t.id);
-    const st = r.complete ? `완료 · ${fmt(r.total)}점` : `${r.n}/${r.el.length} 입력`;
-    return `<button class="tab${tab === t.id ? ' on' : ''}${r.complete ? ' done' : ''}" data-tab="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="st">${st}</span></button>`;
+    const live = ROLE === 'host' && S.D.cur === t.id && !S.D.lock[t.id];
+    const st = r.complete ? `완료 · ${fmt(r.total)}점` : `${r.n}/${r.el.length} ${ROLE === 'host' ? '제출' : '입력'}`;
+    return `<button class="tab${tab === t.id ? ' on' : ''}${r.complete ? ' done' : ''}${live ? ' live' : ''}" data-tab="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="st">${st}</span></button>`;
   }).join('') + `<button class="tab res${tab === 'res' ? ' on' : ''}" data-tab="res"><span class="nm">결과</span><span class="st">순위·발표</span></button>`;
 }
 function formulaHtml(r) {
-  if (!r.n) return `<span>심사위원 점수를 넣으면 바로 계산돼요.</span>`;
+  if (!r.n) return `<span>${ROLE === 'host' ? '심사위원이 폰으로 점수를 내면 바로 계산돼요.' : '심사위원 점수를 넣으면 바로 계산돼요.'}</span>`;
   const cs = r.counted.map(e => e.s);
   const lines = [`<span>반영 ${cs.length}명: <b>${cs.join(' + ')} = ${fmt(r.total)}</b></span>`];
   if (r.hi) lines.push(`<span>제외: 최고 ${r.hi.s}점, 최저 ${r.lo.s}점</span>`);
-  else if (r.el.length >= 3) lines.push(`<span>3명 이상 입력되면 최고·최저점이 빠져요.</span>`);
+  else if (r.el.length >= 3) lines.push(`<span>3명 이상 들어오면 최고·최저점이 빠져요.</span>`);
   return lines.join('');
+}
+function activeJudges() { return cfg().judges.filter(j => j.on !== false); }
+function hostCtrl(tid, r) {
+  const t = teamById(tid);
+  const isCur = S.D.cur === tid;
+  const locked = !!S.D.lock[tid];
+  const opened = !!S.D.opened[tid];
+  const all = activeJudges();
+  const seenN = all.filter(j => S.D.seen[j.id]).length;
+  let h = `<section class="card ctrl">`;
+  if (locked) {
+    h += `<div class="ctrl-msg"><b>${esc(t.name)} 심사 마감</b>. 고칠 점수가 있으면 카드를 눌러 직접 고치거나 다시 열어 주세요.</div>`;
+    h += `<div class="ctrl-row"><button class="btn2" data-invite="1">초대 QR</button><button class="btn2" data-reopen="${esc(tid)}">다시 열기</button></div>`;
+  } else if (opened && isCur) {
+    h += `<div class="ctrl-msg">심사위원 폰에 <b>${esc(t.name)} 점수판</b>이 열려 있어요. 제출 <b>${r.n}/${r.el.length}</b></div>`;
+    h += `<div class="ctrl-row"><button class="btn2" data-invite="1">초대 QR</button><button class="btn2 warn" data-lock="${esc(tid)}">마감하기</button></div>`;
+  } else if (opened) {
+    h += `<div class="ctrl-msg"><b>${esc(t.name)}</b> 점수판은 아직 열려 있어요. 제출 <b>${r.n}/${r.el.length}</b></div>`;
+    h += `<div class="ctrl-row"><button class="btn2" data-open="${esc(tid)}">다시 이 팀으로</button><button class="btn2 warn" data-lock="${esc(tid)}">마감하기</button></div>`;
+  } else {
+    h += `<div class="ctrl-msg">${esc(t.name)} 공연이 끝나면 아래 버튼을 눌러 주세요. 심사위원 폰에 점수판이 열려요.</div>`;
+    h += `<button class="cta" data-open="${esc(tid)}">${esc(t.name)} 심사 시작</button>`;
+  }
+  h += `<div class="ctrl-sub">심사위원 접속 ${seenN}/${all.length} · <button class="inline-link" data-invite="1">초대 QR 보기</button></div></section>`;
+  return h;
 }
 function renderTeam(tid) {
   const t = teamById(tid);
@@ -448,51 +816,63 @@ function renderTeam(tid) {
   const teams = cfg().teams;
   const idx = teams.indexOf(t);
   let h = '';
-  if (JSON.stringify(cfg()) === JSON.stringify(DEFAULT_CONFIG)) {
+  if (ROLE === 'local' && JSON.stringify(cfg()) === JSON.stringify(DEFAULT_CONFIG)) {
     h += `<div class="card hint">심사위원 이름은 오른쪽 위 <b>설정</b>(톱니바퀴)에서 바꿀 수 있어요.</div>`;
+  }
+  if (NET.state === 'offline' && ROLE === 'host') {
+    h += `<div class="card warn">인터넷 연결이 끊겼어요. 다시 연결되면 자동으로 받아와요. 급하면 카드를 눌러 직접 입력하세요.</div>`;
   }
   h += `<section class="card">
     <div class="hero-top">
       <div><div class="hero-name">${esc(t.name)}<span>공연 심사</span></div>${t.act ? `<div class="hero-act">${esc(t.act)}</div>` : ''}</div>
-      <div class="pill${r.complete ? ' ok' : ''}">${r.complete ? '입력 완료' : `${r.n}/${r.el.length} 입력`}</div>
+      <div class="pill${r.complete ? ' ok' : ''}">${r.complete ? (ROLE === 'host' ? '모두 제출' : '입력 완료') : `${r.n}/${r.el.length} ${ROLE === 'host' ? '제출' : '입력'}`}</div>
     </div>
     <div class="big">${fmt(r.total)}<small>/ ${r.maxTotal}점</small></div>
     <div class="formula">${formulaHtml(r)}</div>
     ${r.excluded.length ? `<div class="chip">심사 제외 · ${r.excluded.map(judgeLabel).join(', ')} (본인 팀)</div>` : ''}
   </section>`;
+  if (ROLE === 'host') h += hostCtrl(tid, r);
   if (!r.el.length) {
     h += `<div class="card empty-state">이 팀을 심사할 심사위원이 없어요. 설정을 확인해 주세요.</div>`;
   } else if (r.complete) {
     const nx = teams[idx + 1];
-    h += nx ? `<button class="cta" data-go="${esc(nx.id)}">다음: ${esc(nx.name)} 심사하기</button>` : `<button class="cta gold" data-go="res">결과 보러 가기</button>`;
-  } else {
+    h += nx ? `<button class="cta${ROLE === 'host' ? ' alt' : ''}" data-go="${esc(nx.id)}">다음: ${esc(nx.name)}${ROLE === 'host' ? '으로 이동' : ' 심사하기'}</button>` : `<button class="cta gold" data-go="res">결과 보러 가기</button>`;
+  } else if (ROLE === 'local') {
     h += `<button class="cta" data-start="${esc(tid)}">${r.n ? '이어서 입력하기' : '점수 입력 시작'}</button>`;
   }
   h += `<div class="grid">` + r.el.map(j => {
     const s = scoreOf(tid, j.id);
     const has = s != null;
     const dr = j.id === r.hiId ? 'hi' : (j.id === r.loId ? 'lo' : '');
+    let src = '';
+    if (ROLE === 'host') {
+      const devN = S.D.devs[j.id] ? Object.keys(S.D.devs[j.id]).length : 0;
+      if (isPending(tid, j.id)) src = `<div class="src wait">보내는 중</div>`;
+      else if (has) src = `<div class="src ${srcOf(tid, j.id) === 'h' ? 'h' : 'p'}">${srcOf(tid, j.id) === 'h' ? '진행자 입력' : '폰으로 제출'}</div>`;
+      else src = `<div class="src">${S.D.seen[j.id] ? '접속함 · 대기 중' : '아직 미접속'}</div>`;
+      if (devN > 1) src += `<div class="src dup">같은 이름 ${devN}곳 접속</div>`;
+    }
     return `<button class="judge${has ? ' filled' : ''}${dr ? ' drop' : ''}" data-judge="${esc(j.id)}">
       ${dr ? `<span class="tag ${dr}">${dr === 'hi' ? '최고점 제외' : '최저점 제외'}</span>` : ''}
       <div class="who">${esc(j.name)}<small>${judgeSub(j)}</small></div>
-      <div class="val${has ? '' : ' empty'}">${has ? s : '탭해서 입력'}</div>
+      <div class="val${has ? '' : ' empty'}">${has ? s : (ROLE === 'host' ? '점수 대기' : '탭해서 입력')}</div>${src}
     </button>`;
   }).join('') + `</div>`;
+  if (ROLE === 'host' && !r.complete && r.el.length) h += `<button class="link-btn" data-start="${esc(tid)}">폰이 없는 분 점수는 진행자가 직접 입력</button>`;
   if (r.n) h += `<button class="link-btn" data-clear="${esc(tid)}">${esc(t.name)} 점수 전부 지우기</button>`;
-  h += `<p class="note">최고점·최저점은 1개씩만 빠져요. 같은 점수가 여러 개면 그중 하나만 빠져요.<br>점수는 이 폰에 자동 저장돼요.</p>`;
+  h += `<p class="note">최고점·최저점은 1개씩만 빠져요. 같은 점수가 여러 개면 그중 하나만 빠져요.${ROLE === 'host' ? '<br>심사위원 화면에는 다른 사람 점수와 합계가 안 보여요.' : '<br>점수는 이 폰에 자동 저장돼요.'}</p>`;
   $('#view').innerHTML = h;
 }
 function renderResults() {
   const rk = ranking();
   const allDone = rk.every(x => x.r.complete);
-  let h = `<section class="card"><div class="hero-top"><div class="hero-name">현재 순위</div><div class="pill${allDone ? ' ok' : ''}">${allDone ? '모든 팀 완료' : '입력 중'}</div></div>`;
+  let h = `<section class="card"><div class="hero-top"><div class="hero-name">현재 순위</div><div class="pill${allDone ? ' ok' : ''}">${allDone ? '모든 팀 완료' : '진행 중'}</div></div>`;
   h += rk.map((x, k) => {
     const r = x.r;
     const sub = r.n ? `반영 ${r.counted.map(e => e.s).join('·')}${r.hi ? ` / 제외 ${r.hi.s}·${r.lo.s}` : ''}` : '아직 점수 없음';
-    const rankTxt = r.n ? x.rank : '-';
-    return `<div class="rank-row${k === 0 ? ' first-row' : ''}"><div class="medal m${r.n ? Math.min(x.rank, 4) : 4}">${rankTxt}</div>
+    return `<div class="rank-row${k === 0 ? ' first-row' : ''}"><div class="medal m${r.n ? Math.min(x.rank, 4) : 4}">${r.n ? x.rank : '-'}</div>
       <div class="rk-main"><div class="rk-name">${esc(x.t.name)}${x.t.act ? `<span>${esc(x.t.act)}</span>` : ''}</div>
-      <div class="rk-sub">${sub}${r.complete ? '' : ` · ${r.n}/${r.el.length} 입력`}${rk.byAvg && r.n ? ` · 평균 ${r.avg.toFixed(2)}` : ''}</div></div>
+      <div class="rk-sub">${sub}${r.complete ? '' : ` · ${r.n}/${r.el.length}`}${rk.byAvg && r.n ? ` · 평균 ${r.avg.toFixed(2)}` : ''}</div></div>
       <div class="rk-score">${r.n ? fmt(r.total) : '-'}<small>/${r.maxTotal}</small></div></div>`;
   }).join('');
   const ties = {};
@@ -505,12 +885,13 @@ function renderResults() {
   h += `</section>`;
   h += `<button class="cta gold" id="btnReveal">결과 발표 시작</button>`;
   h += `<button class="cta alt" id="btnCopy">결과 복사 (카톡에 붙여넣기)</button>`;
+  if (ROLE === 'host') h += `<p class="note">결과 발표를 시작하면 모든 팀 심사가 자동으로 마감돼요.</p>`;
   h += `<section class="card"><div class="sec-title">심사 상세표<small>취소선 = 빠진 최고·최저점</small></div><div class="tbl-wrap">${detailTable()}</div></section>`;
   $('#view').innerHTML = h;
 }
 function detailTable() {
   const teams = cfg().teams;
-  const judges = cfg().judges.filter(j => j.on !== false);
+  const judges = activeJudges();
   const R = {};
   teams.forEach(t => { R[t.id] = calc(t.id); });
   let h = `<table><thead><tr><th style="text-align:left">심사위원</th>${teams.map(t => `<th>${esc(t.name)}</th>`).join('')}</tr></thead><tbody>`;
@@ -526,7 +907,73 @@ function detailTable() {
   return h;
 }
 
-/* ---------- 점수 입력 키패드 ---------- */
+/* ---------- 심사위원 화면 ---------- */
+function renderJudgeApp() {
+  const tabsEl = $('#tabs');
+  const me = ME ? judgeById(ME) : null;
+  if (!me) { tabsEl.style.display = 'none'; tabsEl.innerHTML = ''; renderWho(); return; }
+  const teams = cfg().teams;
+  const tab = judgeTab();
+  tabsEl.style.display = '';
+  tabsEl.style.setProperty('--n', teams.length);
+  tabsEl.innerHTML = teams.map(t => {
+    const ex = me.team === t.id;
+    const s = scoreOf(t.id, ME);
+    const locked = !!S.D.lock[t.id];
+    const live = S.D.cur === t.id && !locked;
+    let st;
+    if (ex) st = '본인 팀';
+    else if (s != null) st = `${s}점 제출${locked ? ' · 마감' : ''}`;
+    else if (locked) st = '마감';
+    else if (live) st = '지금 심사';
+    else if (S.D.opened[t.id]) st = '미제출';
+    else st = '대기';
+    return `<button class="tab${tab === t.id ? ' on' : ''}${s != null && !ex ? ' done' : ''}${live ? ' live' : ''}" data-jtab="${esc(t.id)}"><span class="nm">${esc(t.name)}</span><span class="st">${st}</span></button>`;
+  }).join('');
+  renderVote(tab, me);
+}
+function renderWho() {
+  const list = activeJudges();
+  let h = `<section class="card"><div class="hero-name">누구세요?</div><div class="formula"><span>본인 이름을 눌러 주세요. 처음 한 번만 고르면 돼요.</span></div></section>`;
+  h += `<div class="who-grid">` + list.map(j => `<button class="who-btn" data-me="${esc(j.id)}"><b>${esc(j.name)}</b><span>${judgeSub(j)}</span></button>`).join('') + `</div>`;
+  $('#view').innerHTML = h;
+}
+function renderVote(tid, me) {
+  const t = teamById(tid);
+  const s = scoreOf(tid, ME);
+  const pending = isPending(tid, ME);
+  const ex = me.team === tid;
+  const locked = !!S.D.lock[tid];
+  const opened = !!S.D.opened[tid];
+  let h = `<section class="card me-card"><div class="me-row"><div><div class="me-label">심사위원</div><div class="me-name">${esc(me.name)}<small>${esc(me.title)}</small></div></div><button class="mini" data-change-me="1">변경</button></div></section>`;
+  h += `<section class="card vote"><div class="hero-top"><div><div class="hero-name">${esc(t.name)}<span>공연 점수</span></div>${t.act ? `<div class="hero-act">${esc(t.act)}</div>` : ''}</div>${S.D.cur === tid && !locked ? '<div class="pill live">지금 심사</div>' : ''}</div>`;
+  if (ex) {
+    h += `<div class="vote-msg">본인 팀 공연이라 이번엔 심사하지 않아요.<br>편하게 응원해 주세요!</div>`;
+  } else if (locked) {
+    h += `<div class="vote-msg">${esc(t.name)} 심사는 마감됐어요.${s != null ? `<br>제출한 점수 <b>${s}점</b>` : ''}</div>`;
+  } else if (!opened) {
+    h += `<div class="vote-msg">아직 심사 전이에요.<br>공연이 끝나면 진행자가 점수판을 열어요.</div>`;
+  } else {
+    h += `<div class="vote-guide">${s != null ? '바꾸려면 다른 숫자를 누르세요. 마감 전까지 바꿀 수 있어요.' : '1~10점 중 하나를 눌러 주세요. 누르면 바로 제출돼요.'}</div>`;
+    let keys = '';
+    for (let v = MIN; v <= MAX; v++) keys += `<button class="key${s === v ? ' sel' : ''}" data-vote="${v}" style="--h:${hue(v)}">${v}</button>`;
+    h += `<div class="keys">${keys}</div>`;
+    h += `<div class="vote-status ${pending ? 'wait' : (s != null ? 'ok' : '')}">${pending ? '보내는 중...' : (s != null ? `${s}점 제출 완료` : '아직 제출 전')}</div>`;
+  }
+  h += `</section>`;
+  if (NET.state === 'offline') h += `<div class="card warn">인터넷 연결이 끊겼어요. 다시 연결되면 자동으로 보내요. 급하면 진행자에게 점수를 말씀해 주세요.</div>`;
+  h += `<p class="note">내 점수는 진행자 화면에만 보여요.<br>진행자가 다음 팀 심사를 열면 화면이 자동으로 바뀌어요.</p>`;
+  $('#view').innerHTML = h;
+}
+function vote(tid, v) {
+  const me = ME ? judgeById(ME) : null;
+  if (!me || me.team === tid || S.D.lock[tid] || !S.D.opened[tid]) return;
+  S.outbox = S.outbox.filter(o => !(o.k === 'v' && o.t === tid && o.j === ME && !o.sent));
+  send({ k: 'v', t: tid, j: ME, s: v });
+  vibrate(15);
+}
+
+/* ---------- 진행자 직접 입력 키패드 ---------- */
 const KP = { team: null, judge: null, seq: false, busy: false };
 function openKeypad(tid, jid, seq) {
   KP.team = tid; KP.judge = jid; KP.seq = !!seq; KP.busy = false;
@@ -536,8 +983,7 @@ function openKeypad(tid, jid, seq) {
 }
 function closeSheets() {
   $('#backdrop').classList.remove('show');
-  $('#keypad').classList.remove('show');
-  $('#copySheet').classList.remove('show');
+  ['#keypad', '#copySheet', '#shareSheet'].forEach(s => $(s).classList.remove('show'));
   KP.busy = false;
 }
 function renderKeypad(anim) {
@@ -547,7 +993,7 @@ function renderKeypad(anim) {
   if (!t || !j) { closeSheets(); return; }
   const cur = scoreOf(KP.team, j.id);
   const idx = r.el.indexOf(j);
-  $('#kpTeam').textContent = `${t.name} 심사 · ${idx + 1} / ${r.el.length}번째`;
+  $('#kpTeam').textContent = `${t.name} 심사 · ${idx + 1} / ${r.el.length}번째${ROLE === 'host' ? ' · 진행자 입력' : ''}`;
   const nm = $('#kpName');
   nm.innerHTML = `${esc(j.name)}<small>${esc(j.title)}</small>`;
   if (anim) { nm.classList.remove('swap'); void nm.offsetWidth; nm.classList.add('swap'); }
@@ -556,10 +1002,7 @@ function renderKeypad(anim) {
     return `<button class="dot${s != null ? ' has' : ''}${x.id === j.id ? ' cur' : ''}" data-dot="${esc(x.id)}" aria-label="${esc(x.name)}">${s != null ? s : i + 1}</button>`;
   }).join('');
   let keys = '';
-  for (let v = MIN; v <= MAX; v++) {
-    const h = Math.round(230 + (v - MIN) / (MAX - MIN) * 110);
-    keys += `<button class="key${cur === v ? ' sel' : ''}" data-key="${v}" style="--h:${h}">${v}</button>`;
-  }
+  for (let v = MIN; v <= MAX; v++) keys += `<button class="key${cur === v ? ' sel' : ''}" data-key="${v}" style="--h:${hue(v)}">${v}</button>`;
   $('#kpKeys').innerHTML = keys;
 }
 function nextEmpty(tid, r, fromId) {
@@ -575,10 +1018,9 @@ function pick(v) {
   if (KP.busy || !$('#keypad').classList.contains('show')) return;
   const tid = KP.team, jid = KP.judge;
   const before = scoreOf(tid, jid);
-  setScore(tid, jid, v);
+  send({ k: 'v', t: tid, j: jid, s: v, h: 1 });
   $('#kpKeys').querySelectorAll('.key').forEach(k => k.classList.toggle('sel', +k.dataset.key === v));
-  try { if (navigator.vibrate) navigator.vibrate(12); } catch (e) {}
-  render();
+  vibrate(12);
   const r = calc(tid);
   const next = nextEmpty(tid, r, jid);
   const judge = r.el.find(x => x.id === jid);
@@ -605,14 +1047,39 @@ function prevJudge() {
   renderKeypad(true);
 }
 
+/* ---------- 심사위원 초대 ---------- */
+function linkFor(role) { return location.origin + location.pathname + '#d=' + pack(cfg()) + (ROOM ? `&r=${ROOM}&m=${role}` : ''); }
+function presenceHtml() {
+  const list = activeJudges();
+  const n = list.filter(j => S.D.seen[j.id]).length;
+  return `<div class="sec-title" style="text-align:center">심사위원 접속 ${n}/${list.length}</div><div class="pres">` + list.map(j => `<span class="${S.D.seen[j.id] ? 'on' : ''}">${esc(j.name)}</span>`).join('') + `</div>`;
+}
+function openShare() {
+  const link = linkFor('j');
+  let qrHtml;
+  try {
+    const qr = window.qrcode(0, 'L');
+    qr.addData(link, 'Byte');
+    qr.make();
+    qrHtml = qr.createImgTag(4, 8, '심사위원 링크 QR');
+  } catch (e) {
+    qrHtml = '<div style="color:#333;padding:24px 8px;text-align:center;font-weight:700;font-size:14px">QR을 만들 수 없어요.<br>아래 링크 복사를 써 주세요.</div>';
+  }
+  $('#shareQr').innerHTML = qrHtml;
+  $('#sharePresence').innerHTML = presenceHtml();
+  $('#backdrop').classList.add('show');
+  $('#shareSheet').classList.add('show');
+}
+
 /* ---------- 결과 발표 ---------- */
 const RV = { steps: [], i: 0, busy: false, timer: null };
 function startReveal() {
   const rk = ranking();
-  if (!rk.some(x => x.r.n)) { toast('아직 입력된 점수가 없어요'); return; }
+  if (!rk.some(x => x.r.n)) { toast('아직 들어온 점수가 없어요'); return; }
   const inc = rk.filter(x => !x.r.complete);
-  if (inc.length && !confirm('아직 점수가 다 안 들어간 팀이 있어요.\n' + inc.map(x => `${x.t.name}: ${x.r.n}/${x.r.el.length}`).join('\n') + '\n\n그래도 발표할까요?')) return;
-  const shown = rk.filter(x => x.r.n);
+  if (inc.length && !confirm('아직 점수가 다 안 들어온 팀이 있어요.\n' + inc.map(x => `${x.t.name}: ${x.r.n}/${x.r.el.length}`).join('\n') + '\n\n그래도 발표할까요?')) return;
+  if (ROLE === 'host') cfg().teams.forEach(t => { if (!S.D.lock[t.id]) send({ k: 'lock', t: t.id, on: 1 }); });
+  const shown = ranking().filter(x => x.r.n);
   const groups = [];
   shown.forEach(x => {
     let g = groups.find(g2 => g2.rank === x.rank);
@@ -668,7 +1135,7 @@ function closeStage() {
   stopConfetti();
 }
 
-/* ---------- 소리 (Web Audio, 파일 없음) ---------- */
+/* ---------- 소리 (Web Audio) ---------- */
 const Sound = {
   ctx: null, on: true, nb: null,
   ensure() {
@@ -793,7 +1260,7 @@ function resultText() {
     let line = `${label} ${x.t.name}${x.t.act ? ' (' + x.t.act + ')' : ''} `;
     line += r.n ? `${fmt(r.total)}점 (${r.counted.map(e => e.s).join('+')})` : '점수 없음';
     if (rk.byAvg && r.n) line += ` 평균 ${r.avg.toFixed(2)}`;
-    if (r.n && !r.complete) line += ' [입력 중]';
+    if (r.n && !r.complete) line += ' [진행 중]';
     L.push(line);
   });
   const ex = new Set(cfg().teams.map(t => calc(t.id).expected));
@@ -817,55 +1284,67 @@ async function copyText(text) {
     return ok;
   } catch (e) { return false; }
 }
-async function copyResult() {
-  const text = resultText();
-  const ok = await copyText(text);
-  if (ok) { toast('결과를 복사했어요. 카톡에 붙여넣으세요'); return; }
+function showCopySheet(text) {
   $('#copyText').value = text;
   $('#backdrop').classList.add('show');
   $('#copySheet').classList.add('show');
 }
+async function copyResult() {
+  const text = resultText();
+  if (await copyText(text)) { toast('결과를 복사했어요. 카톡에 붙여넣으세요'); return; }
+  showCopySheet(text);
+}
+async function copyLink(link, okMsg) {
+  if (await copyText(link)) toast(okMsg);
+  else { closeSheets(); showCopySheet(link); }
+}
 
 /* ---------- 설정 ---------- */
-let D = null;
+let DR = null;
 function openSettings() {
-  D = clone(S.config);
+  DR = clone(S.config);
   renderSettings();
   const m = $('#settings');
   m.classList.add('show');
   m.scrollTop = 0;
 }
-function closeSettings() { $('#settings').classList.remove('show'); D = null; }
+function closeSettings() { $('#settings').classList.remove('show'); DR = null; }
 function renderSettings() {
-  const c = D;
+  const c = DR;
   const teamOpts = j => `<option value="">소속 팀 없음</option>` + c.teams.map(t => `<option value="${esc(t.id)}"${j.team === t.id ? ' selected' : ''}>${esc(t.name || '(이름 없음)')} 팀장</option>`).join('');
-  $('#setBody').innerHTML = `
+  let h = `
   <div class="set-sec"><h3>행사 제목</h3>
     <input class="inp" data-f="title" value="${esc(c.title)}" maxlength="40" placeholder="예: 송년회 장기자랑"></div>
   <div class="set-sec"><h3>팀<small>공연명이나 곡명은 넣어도 되고 비워도 돼요</small></h3>
     ${c.teams.map((t, i) => `<div class="srow"><input class="inp" data-t="${i}" data-k="name" value="${esc(t.name)}" placeholder="팀 이름"><input class="inp" data-t="${i}" data-k="act" value="${esc(t.act)}" placeholder="공연명/곡명"><button class="del" data-delteam="${i}">삭제</button></div>`).join('')}
     <button class="add" data-addteam="1">+ 팀 추가</button></div>
-  <div class="set-sec"><h3>심사위원<small>팀장은 소속 팀을 골라 두면 그 팀 공연 때 자동으로 심사에서 빠져요. 못 오는 분은 참석 체크를 끄세요.</small></h3>
+  <div class="set-sec"><h3>심사위원<small>팀장은 소속 팀을 골라 두면 그 팀 공연 때 자동으로 심사에서 빠져요. 못 오는 분은 참석 체크를 끄세요.${ROLE === 'host' ? ' 이름이나 팀을 바꿨다면 심사위원에게 초대 링크를 다시 보내 주세요.' : ''}</small></h3>
     ${c.judges.map((j, i) => `<div class="jcard${j.on === false ? ' off' : ''}">
       <div class="j2"><input class="inp" data-j="${i}" data-k="name" value="${esc(j.name)}" placeholder="이름"><input class="inp" data-j="${i}" data-k="title" value="${esc(j.title)}" placeholder="직함 (예: 대표님)"></div>
       <div class="j3"><select class="inp" data-j="${i}" data-k="team">${teamOpts(j)}</select>
       <label class="sw"><input type="checkbox" data-j="${i}" data-k="on"${j.on === false ? '' : ' checked'}>참석</label>
       <button class="del" data-deljudge="${i}">삭제</button></div></div>`).join('')}
-    <button class="add" data-addjudge="1">+ 심사위원 추가</button></div>
-  <div class="set-sec"><h3>데이터</h3>
-    <button class="cta alt" data-share="1">이 설정이 담긴 링크 복사</button>
-    <button class="cta alt danger" data-resetscores="1">모든 점수 지우기</button>
+    <button class="add" data-addjudge="1">+ 심사위원 추가</button></div>`;
+  if (ROLE === 'host') {
+    h += `<div class="set-sec"><h3>실시간 방<small>방 코드 ${esc(ROOM.slice(-6))} · 다른 폰에서 진행을 이어받으려면 진행자 링크를 그 폰에서 여세요.</small></h3>
+      <button class="cta alt" data-copyjudge="1">심사위원 링크 복사</button>
+      <button class="cta alt" data-copyhost="1">진행자 링크 복사</button></div>`;
+  }
+  h += `<div class="set-sec"><h3>데이터</h3>
+    ${ROLE === 'local' ? '<button class="cta alt" data-sharecfg="1">이 설정이 담긴 링크 복사</button>' : ''}
+    <button class="cta alt danger" data-resetscores="1">${ROLE === 'host' ? '모든 점수 지우기 (모든 폰)' : '모든 점수 지우기'}</button>
     <button class="link-btn" data-resetcfg="1">처음 받은 설정으로 되돌리기</button>
-    <p class="note">점수는 지금 쓰는 폰 브라우저에만 저장돼요. 다른 폰과 자동으로 공유되진 않아요.</p></div>`;
+    <p class="note">${ROLE === 'host' ? '점수는 심사위원 폰에서 실시간으로 모여요. 이 폰에도 따로 저장돼요.' : '점수는 지금 쓰는 폰 브라우저에만 저장돼요.'}</p></div>`;
+  $('#setBody').innerHTML = h;
 }
 function onSettingsInput(e) {
-  if (!D) return;
+  if (!DR) return;
   const t = e.target;
   const d = t.dataset;
-  if (d.f === 'title') D.title = t.value;
-  else if (d.t !== undefined && D.teams[+d.t]) D.teams[+d.t][d.k] = t.value;
-  else if (d.j !== undefined && D.judges[+d.j]) {
-    const j = D.judges[+d.j];
+  if (d.f === 'title') DR.title = t.value;
+  else if (d.t !== undefined && DR.teams[+d.t]) DR.teams[+d.t][d.k] = t.value;
+  else if (d.j !== undefined && DR.judges[+d.j]) {
+    const j = DR.judges[+d.j];
     if (d.k === 'on') { j.on = t.checked; const card = t.closest('.jcard'); if (card) card.classList.toggle('off', !t.checked); }
     else j[d.k] = t.value;
   }
@@ -881,24 +1360,26 @@ function cleanConfig(c) {
   });
   return c;
 }
-function shareUrl(c) { return location.origin + location.pathname + '#d=' + pack(c); }
 function saveSettings() {
-  const c = cleanConfig(D);
+  const c = cleanConfig(DR);
   if (!c.teams.length) { toast('팀이 1개 이상 있어야 해요'); return; }
   if (!c.judges.length) { toast('심사위원을 1명 이상 넣어 주세요'); return; }
   S.config = c;
-  const tids = new Set(c.teams.map(t => t.id));
-  const jids = new Set(c.judges.map(j => j.id));
-  Object.keys(S.scores).forEach(tid => {
-    if (!tids.has(tid)) { delete S.scores[tid]; return; }
-    Object.keys(S.scores[tid]).forEach(jid => { if (!jids.has(jid)) delete S.scores[tid][jid]; });
-  });
+  if (ROLE === 'local') {
+    const tids = new Set(c.teams.map(t => t.id));
+    const jids = new Set(c.judges.map(j => j.id));
+    Object.keys(S.D.scores).forEach(tid => {
+      if (!tids.has(tid)) { delete S.D.scores[tid]; return; }
+      Object.keys(S.D.scores[tid]).forEach(jid => { if (!jids.has(jid)) delete S.D.scores[tid][jid]; });
+    });
+  }
   const p = pack(c);
   if (S.seen.indexOf(p) === -1) S.seen.push(p);
-  try { history.replaceState(null, '', location.pathname + location.search + '#d=' + p); } catch (e) {}
+  const rest = ROOM ? `&r=${ROOM}&m=${ROLE === 'host' ? 'h' : 'j'}${FORCED_ME ? '&me=' + FORCED_ME : ''}` : '';
+  try { history.replaceState(null, '', location.pathname + location.search + '#d=' + p + rest); } catch (e) {}
   save();
   closeSettings();
-  render();
+  render(true);
   toast('저장했어요');
 }
 
@@ -909,7 +1390,7 @@ function toast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   clearTimeout(toastT);
-  toastT = setTimeout(() => el.classList.remove('show'), 2300);
+  toastT = setTimeout(() => el.classList.remove('show'), 2600);
 }
 let wl = null;
 async function keepAwake() {
@@ -926,9 +1407,44 @@ document.addEventListener('click', e => {
   const b = e.target.closest('button');
   if (!b) return;
   if (b.closest('#settings') && b.id !== 'setCancel' && b.id !== 'setSave') return;
+  if (b.closest('#stage')) {
+    if (b.id === 'stClose') closeStage();
+    else if (b.id === 'stSound') { Sound.on = !Sound.on; b.textContent = Sound.on ? '소리 켬' : '소리 끔'; }
+    return;
+  }
   const d = b.dataset;
   if (d.tab) { go(d.tab); return; }
   if (d.go) { go(d.go); return; }
+  if (d.jtab) { S.jtab = d.jtab; save(); render(true); return; }
+  if (d.vote) { vote(judgeTab(), +d.vote); return; }
+  if (d.me) {
+    const j = judgeById(d.me);
+    if (j && confirm(`${j.name}${j.title ? ' ' + j.title : ''} 맞으세요?`)) {
+      setMe(j.id);
+      S.jtab = null;
+      S.hiAt = Date.now();
+      save();
+      send({ k: 'hi', j: j.id });
+      render(true);
+      window.scrollTo(0, 0);
+    }
+    return;
+  }
+  if (d.changeMe) { if (confirm('심사위원을 다시 고를까요?')) { const old = ME; setMe(null); if (old) send({ k: 'bye', j: old }); render(true); } return; }
+  if (d.open) {
+    const t = teamById(d.open);
+    send({ k: 'cur', t: d.open, open: 1 });
+    if (t) toast(`${t.name} 점수판을 심사위원 폰에 열었어요`);
+    return;
+  }
+  if (d.reopen) { send({ k: 'cur', t: d.reopen, open: 1 }); return; }
+  if (d.lock) {
+    const t = teamById(d.lock);
+    const r = calc(d.lock);
+    if (r.complete || confirm(`${t ? t.name : '이 팀'} 점수가 ${r.n}/${r.el.length}만 들어왔어요. 그래도 마감할까요?`)) send({ k: 'lock', t: d.lock, on: 1 });
+    return;
+  }
+  if (d.invite) { openShare(); return; }
   if (d.judge) { const tid = curTab(); openKeypad(tid, d.judge, scoreOf(tid, d.judge) == null); return; }
   if (d.start) {
     const r = calc(d.start);
@@ -938,22 +1454,22 @@ document.addEventListener('click', e => {
   }
   if (d.clear) {
     const t = teamById(d.clear);
-    if (t && confirm(`${t.name} 점수를 전부 지울까요?`)) { delete S.scores[d.clear]; save(); render(); toast('지웠어요'); }
+    if (t && confirm(`${t.name} 점수를 전부 지울까요?${ROLE === 'host' ? ' 심사위원 폰 점수도 같이 지워져요.' : ''}`)) { send({ k: 'clr', t: d.clear }); toast('지웠어요'); }
     return;
   }
   if (d.key) { pick(+d.key); return; }
   if (d.dot) { if (!KP.busy) { KP.judge = d.dot; KP.seq = true; renderKeypad(true); } return; }
   switch (b.id) {
     case 'kpPrev': prevJudge(); break;
-    case 'kpClear': setScore(KP.team, KP.judge, null); renderKeypad(false); render(); break;
-    case 'kpClose': case 'copyClose': closeSheets(); break;
+    case 'kpClear': send({ k: 'v', t: KP.team, j: KP.judge, s: null, h: 1 }); renderKeypad(false); break;
+    case 'kpClose': case 'copyClose': case 'shareClose': closeSheets(); break;
     case 'btnSettings': openSettings(); break;
+    case 'btnShare': openShare(); break;
+    case 'shareCopy': copyLink(linkFor('j'), '심사위원 링크를 복사했어요. 단톡방에 붙여넣으세요'); break;
     case 'setCancel': closeSettings(); break;
     case 'setSave': saveSettings(); break;
     case 'btnReveal': startReveal(); break;
     case 'btnCopy': copyResult(); break;
-    case 'stClose': closeStage(); break;
-    case 'stSound': Sound.on = !Sound.on; b.textContent = Sound.on ? '소리 켬' : '소리 끔'; break;
   }
 });
 $('#stage').addEventListener('click', e => {
@@ -971,50 +1487,80 @@ setEl.addEventListener('input', onSettingsInput);
 setEl.addEventListener('change', onSettingsInput);
 setEl.addEventListener('click', e => {
   const b = e.target.closest('button');
-  if (!b || !D) return;
+  if (!b || !DR) return;
   const d = b.dataset;
   if (d.addteam) {
-    D.teams.push({ id: uid('t'), name: (D.teams.length + 1) + '팀', act: '' });
+    DR.teams.push({ id: uid('t'), name: (DR.teams.length + 1) + '팀', act: '' });
     renderSettings();
   } else if (d.delteam !== undefined) {
     const i = +d.delteam;
-    const t = D.teams[i];
-    if (D.teams.length <= 1) { toast('팀은 최소 1개 있어야 해요'); return; }
-    if (confirm(`${t.name || '이 팀'} 삭제할까요? 저장하면 이 팀 점수도 지워져요.`)) {
-      D.judges.forEach(j => { if (j.team === t.id) j.team = ''; });
-      D.teams.splice(i, 1);
+    const t = DR.teams[i];
+    if (DR.teams.length <= 1) { toast('팀은 최소 1개 있어야 해요'); return; }
+    if (confirm(`${t.name || '이 팀'} 삭제할까요?`)) {
+      DR.judges.forEach(j => { if (j.team === t.id) j.team = ''; });
+      DR.teams.splice(i, 1);
       renderSettings();
     }
   } else if (d.addjudge) {
-    D.judges.push({ id: uid('j'), name: '', title: '', team: '', on: true });
+    DR.judges.push({ id: uid('j'), name: '', title: '', team: '', on: true });
     renderSettings();
     const ins = setEl.querySelectorAll('[data-k="name"][data-j]');
     if (ins.length) ins[ins.length - 1].focus();
   } else if (d.deljudge !== undefined) {
     const i = +d.deljudge;
-    const j = D.judges[i];
-    if (confirm(`${j.name || '이 심사위원'} 삭제할까요? 저장하면 이분 점수도 지워져요.`)) { D.judges.splice(i, 1); renderSettings(); }
-  } else if (d.share) {
-    copyText(shareUrl(cleanConfig(clone(D)))).then(ok => toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 주소창 링크를 직접 복사해 주세요'));
+    const j = DR.judges[i];
+    if (confirm(`${j.name || '이 심사위원'} 삭제할까요?`)) { DR.judges.splice(i, 1); renderSettings(); }
+  } else if (d.sharecfg) {
+    copyText(location.origin + location.pathname + '#d=' + pack(cleanConfig(clone(DR)))).then(ok => toast(ok ? '링크를 복사했어요' : '복사가 안 됐어요. 주소창 링크를 직접 복사해 주세요'));
+  } else if (d.copyjudge) {
+    copyText(linkFor('j')).then(ok => toast(ok ? '심사위원 링크를 복사했어요' : '복사가 안 됐어요'));
+  } else if (d.copyhost) {
+    copyText(linkFor('h')).then(ok => toast(ok ? '진행자 링크를 복사했어요. 심사위원에게는 보내지 마세요' : '복사가 안 됐어요'));
   } else if (d.resetscores) {
-    if (confirm('모든 팀 점수를 지울까요? 되돌릴 수 없어요.')) { S.scores = {}; save(); render(); toast('점수를 모두 지웠어요'); }
+    if (confirm(ROLE === 'host' ? '모든 팀 점수를 지울까요?\n심사위원 폰에 들어간 점수까지 모두 지워져요. 되돌릴 수 없어요.' : '모든 팀 점수를 지울까요? 되돌릴 수 없어요.')) {
+      if (ROLE === 'host') send({ k: 'reset' }); else { S.D = freshD(); save(); }
+      render(true);
+      toast('점수를 모두 지웠어요');
+    }
   } else if (d.resetcfg) {
-    if (confirm('설정을 처음 받은 상태로 되돌릴까요? 점수는 그대로 남아요.')) { D = clone(S.base || DEFAULT_CONFIG); renderSettings(); toast('저장을 눌러야 적용돼요'); }
+    if (confirm('설정을 처음 받은 상태로 되돌릴까요? 점수는 그대로 남아요.')) { DR = clone(S.base || DEFAULT_CONFIG); renderSettings(); toast('저장을 눌러야 적용돼요'); }
   }
 });
 document.addEventListener('keydown', e => {
-  if (!$('#keypad').classList.contains('show')) return;
-  if (e.key >= '1' && e.key <= '9') { pick(+e.key); e.preventDefault(); }
-  else if (e.key === '0') { pick(10); e.preventDefault(); }
-  else if (e.key === 'Escape') closeSheets();
-  else if (e.key === 'Backspace') { setScore(KP.team, KP.judge, null); renderKeypad(false); render(); e.preventDefault(); }
+  if ($('#settings').classList.contains('show')) return;
+  const num = e.key >= '1' && e.key <= '9' ? +e.key : (e.key === '0' ? 10 : 0);
+  if ($('#keypad').classList.contains('show')) {
+    if (num) { pick(num); e.preventDefault(); }
+    else if (e.key === 'Escape') closeSheets();
+    else if (e.key === 'Backspace') { send({ k: 'v', t: KP.team, j: KP.judge, s: null, h: 1 }); renderKeypad(false); e.preventDefault(); }
+  } else if (ROLE === 'judge' && ME && num) { vote(judgeTab(), num); }
 });
-window.addEventListener('hashchange', () => { if (applyHash()) render(); });
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
-document.addEventListener('pointerdown', keepAwake, { passive: true });
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { hiddenAt = Date.now(); return; }
+  keepAwake();
+  if (ROOM && hiddenAt && Date.now() - hiddenAt > 5000) syncAll();
+});
+window.addEventListener('online', () => { if (ROOM) syncAll(); });
+window.addEventListener('hashchange', () => {
+  const n = parseHash();
+  if ((n.r || '') !== (HP.r || '') || (n.m || '') !== (HP.m || '') || (n.me || '') !== (HP.me || '')) { location.reload(); return; }
+  HP.d = n.d;
+  if (applyHash()) render(true);
+});
+document.addEventListener('pointerdown', () => { PTR.down = true; PTR.at = Date.now(); clearTimeout(PTR.t); keepAwake(); }, { passive: true, capture: true });
+const ptrEnd = () => { clearTimeout(PTR.t); PTR.t = setTimeout(() => { PTR.down = false; if (PTR.deferred) { PTR.deferred = false; render(); } }, 80); };
+document.addEventListener('pointerup', ptrEnd, { passive: true, capture: true });
+document.addEventListener('pointercancel', ptrEnd, { passive: true, capture: true });
 
-window.__jangki = { get state() { return S; }, calc, ranking, pack, unpack, resultText, fireConfetti };
-render();
+window.__jangki = { get state() { return S; }, get me() { return ME; }, net: () => NET.state, role: ROLE, room: ROOM, calc, ranking, pack, unpack, resultText, fireConfetti, linkFor };
+if (ROOM) recompute();
+render(true);
+if (ROOM) {
+  syncAll();
+  if (ROLE === 'judge' && ME && Date.now() - (S.hiAt || 0) > 20 * 60 * 1000) { S.hiAt = Date.now(); save(); send({ k: 'hi', j: ME }); }
+  setInterval(watchdog, 4000);
+}
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); });
 }
