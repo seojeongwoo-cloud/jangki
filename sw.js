@@ -1,9 +1,13 @@
-// 장기자랑 심사: 한 번 열면 인터넷이 약해도 다시 열리도록 캐시
-const CACHE = 'jangki-v2';
+// 장기자랑 심사: 항상 최신 파일을 먼저 받고, 인터넷이 약하면 저장본으로 열기
+const CACHE = 'jangki-v3';
 const CORE = ['./', './index.html', './qr.js'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
+  e.waitUntil(
+    caches.open(CACHE)
+      .then(c => c.addAll(CORE.map(u => new Request(u, { cache: 'no-cache' }))))
+      .then(() => self.skipWaiting())
+  );
 });
 
 self.addEventListener('activate', e => {
@@ -21,13 +25,13 @@ self.addEventListener('fetch', e => {
     const cache = await caches.open(CACHE);
     try {
       const res = await Promise.race([
-        fetch(req),
+        fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }),
         new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 4000))
       ]);
-      if (res && res.ok) cache.put(req, res.clone());
+      if (res && res.ok) cache.put(req.url, res.clone());
       return res;
     } catch (err) {
-      return (await cache.match(req, { ignoreSearch: true }))
+      return (await cache.match(req.url, { ignoreSearch: true }))
         || (await cache.match('./index.html'))
         || (await cache.match('./'))
         || Response.error();
